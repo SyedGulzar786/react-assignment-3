@@ -1,5 +1,5 @@
 import './App.css';
-import { CompanyCard, Tag } from './components';
+import { CompanyCard, PostCard, Tag, UserCard } from './components';
 
 function App() {
   const name = "Hello World";
@@ -857,10 +857,13 @@ function App() {
 
         <div className='d-flex flex-column justify-content-end'>
             {complex.map((company,key) => <CompanyCard key={key} company={company} />)}
-
         </div>
-
       </section>
+<section className='container'>
+  {
+    users.map(user=><UserCard user={user} posts={posts} key={user.id} />)
+  }
+</section>
     </div>
   )
 }
